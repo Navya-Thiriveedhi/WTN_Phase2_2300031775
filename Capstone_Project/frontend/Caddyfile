@@ -1,0 +1,24 @@
+# Automatic HTTPS via Let's Encrypt for {$DOMAIN}
+{$DOMAIN} {
+	encode gzip
+
+	# Basic security headers
+	header {
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+
+	# Proxy all backend API requests to API Gateway on the private Docker network
+	handle /api/* {
+		reverse_proxy api-gateway:8090
+	}
+
+	# Serve the production React (Vite) build
+	handle {
+		root * /srv
+		try_files {path} /index.html
+		file_server
+	}
+}

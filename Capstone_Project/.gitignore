@@ -1,0 +1,21 @@
+# Environment secrets (NEVER commit this file to GitHub)
+.env
+.env.*
+!.env.example
+
+# Build outputs
+**/target/
+frontend/node_modules/
+frontend/dist/
+
+# Local data & logs
+.mysql-data/
+*.log
+*.zip
+
+# IDE & OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

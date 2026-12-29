@@ -1,0 +1,101 @@
+package com.exam.result.model;
+
+import jakarta.persistence.*;
+import java.time.LocalDateTime;
+
+@Entity
+@Table(name = "results")
+public class Result {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(name = "attempt_id", nullable = false, unique = true)
+    private Long attemptId;
+
+    @Column(name = "exam_id", nullable = false)
+    private Long examId;
+
+    @Column(name = "exam_title", nullable = false, length = 200)
+    private String examTitle;
+
+    @Column(name = "student_id", nullable = false)
+    private Long studentId;
+
+    @Column(name = "student_email", nullable = false, length = 120)
+    private String studentEmail;
+
+    @Column(name = "student_name", nullable = false, length = 100)
+    private String studentName;
+
+    @Column(name = "mcq_score", nullable = false)
+    private Integer mcqScore = 0;
+
+    @Column(name = "programming_score", nullable = false)
+    private Integer programmingScore = 0;
+
+    @Column(name = "total_score", nullable = false)
+    private Integer totalScore = 0;
+
+    @Column(name = "max_marks", nullable = false)
+    private Integer maxMarks = 0;
+
+    @Column(nullable = false)
+    private Double percentage = 0.0;
+
+    @Column(nullable = false, length = 5)
+    private String grade;
+
+    // PENDING_MANUAL_GRADING or PUBLISHED
+    @Column(nullable = false, length = 30)
+    private String status;
+
+    @Column(name = "evaluated_at", nullable = false)
+    private LocalDateTime evaluatedAt;
+
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+
+    public Long getAttemptId() { return attemptId; }
+    public void setAttemptId(Long attemptId) { this.attemptId = attemptId; }
+
+    public Long getExamId() { return examId; }
+    public void setExamId(Long examId) { this.examId = examId; }
+
+    public String getExamTitle() { return examTitle; }
+    public void setExamTitle(String examTitle) { this.examTitle = examTitle; }
+
+    public Long getStudentId() { return studentId; }
+    public void setStudentId(Long studentId) { this.studentId = studentId; }
+
+    public String getStudentEmail() { return studentEmail; }
+    public void setStudentEmail(String studentEmail) { this.studentEmail = studentEmail; }
+
+    public String getStudentName() { return studentName; }
+    public void setStudentName(String studentName) { this.studentName = studentName; }
+
+    public Integer getMcqScore() { return mcqScore; }
+    public void setMcqScore(Integer mcqScore) { this.mcqScore = mcqScore; }
+
+    public Integer getProgrammingScore() { return programmingScore; }
+    public void setProgrammingScore(Integer programmingScore) { this.programmingScore = programmingScore; }
+
+    public Integer getTotalScore() { return totalScore; }
+    public void setTotalScore(Integer totalScore) { this.totalScore = totalScore; }
+
+    public Integer getMaxMarks() { return maxMarks; }
+    public void setMaxMarks(Integer maxMarks) { this.maxMarks = maxMarks; }
+
+    public Double getPercentage() { return percentage; }
+    public void setPercentage(Double percentage) { this.percentage = percentage; }
+
+    public String getGrade() { return grade; }
+    public void setGrade(String grade) { this.grade = grade; }
+
+    public String getStatus() { return status; }
+    public void setStatus(String status) { this.status = status; }
+
+    public LocalDateTime getEvaluatedAt() { return evaluatedAt; }
+    public void setEvaluatedAt(LocalDateTime evaluatedAt) { this.evaluatedAt = evaluatedAt; }
+}
